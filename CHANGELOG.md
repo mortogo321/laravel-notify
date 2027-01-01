@@ -2,10 +2,14 @@
 
 All notable changes to `laravel-notify` will be documented in this file.
 
-## [Unreleased]
+## [3.0.0] - 2027-01-01
+
+### Changed
+- Updated `phpstan/phpstan` to `^2.1`
+- Updated `phpunit/phpunit` to `^11.0|^12.0|^13.0`
 
 ### Removed
-- **BREAKING**: LINE Notify provider, the `line` config key and `NOTIFY_LINE_ACCESS_TOKEN`, because LINE ended the LINE Notify service. This is a breaking change meant for the next major version.
+- **BREAKING**: LINE Notify provider, the `line` config key, `NOTIFY_LINE_ENABLED` and `NOTIFY_LINE_ACCESS_TOKEN`, because LINE ended the LINE Notify service
 
 ## [2.0.0] - 2026-02-08
 

@@ -653,6 +653,11 @@ All providers implement these methods:
 
 ## Upgrading
 
+### From v2.x to v3.0
+
+- **LINE Notify removed**: LINE ended the service. `Notify::provider('line')` now throws `ProviderNotFoundException`, so remove it from your code, along with the `line` block in `config/notify.php` and the `NOTIFY_LINE_*` variables
+- **Default provider**: If `NOTIFY_DEFAULT_PROVIDER` is `line`, set it to another provider
+
 ### From v1.x to v2.0
 
 - **PHP 8.2+ required**: Update your PHP version if running 8.1
