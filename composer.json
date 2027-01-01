@@ -11,7 +11,6 @@
         "slack",
         "discord",
         "telegram",
-        "line",
         "email"
     ],
     "authors": [
