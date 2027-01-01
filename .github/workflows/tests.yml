@@ -34,6 +34,13 @@ jobs:
           tools: composer:v2
           coverage: none
 
+      # Security fixes for Laravel 11 ended on 2026-03-12 and Composer refuses every
+      # 11.x release because of open security advisories, so the install cannot
+      # resolve. Only the Laravel 11 jobs turn that block off.
+      - name: Allow Laravel 11 past its security support
+        if: matrix.laravel == '11.*'
+        run: composer config policy.advisories.block false
+
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
