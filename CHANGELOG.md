@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-notify` will be documented in this file.
 
+## [Unreleased]
+
+### Removed
+- **BREAKING**: LINE Notify provider, the `line` config key and `NOTIFY_LINE_ACCESS_TOKEN`, because LINE ended the LINE Notify service. This is a breaking change meant for the next major version.
+
 ## [2.0.0] - 2026-02-08
 
 ### Added

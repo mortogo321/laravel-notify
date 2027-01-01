@@ -9,7 +9,6 @@ use Mortogo321\LaravelNotify\Facades\Notify;
 use Mortogo321\LaravelNotify\NotifyManager;
 use Mortogo321\LaravelNotify\Providers\DiscordProvider;
 use Mortogo321\LaravelNotify\Providers\EmailProvider;
-use Mortogo321\LaravelNotify\Providers\LineProvider;
 use Mortogo321\LaravelNotify\Providers\SlackProvider;
 use Mortogo321\LaravelNotify\Providers\TelegramProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -25,7 +24,6 @@ class NotifyManagerTest extends TestCase
         $this->assertContains('slack', $providers);
         $this->assertContains('discord', $providers);
         $this->assertContains('telegram', $providers);
-        $this->assertContains('line', $providers);
         $this->assertContains('email', $providers);
     }
 
@@ -57,13 +55,11 @@ class NotifyManagerTest extends TestCase
         $slack = Notify::provider('slack');
         $discord = Notify::provider('discord');
         $telegram = Notify::provider('telegram');
-        $line = Notify::provider('line');
         $email = Notify::provider('email');
 
         $this->assertInstanceOf(SlackProvider::class, $slack);
         $this->assertInstanceOf(DiscordProvider::class, $discord);
         $this->assertInstanceOf(TelegramProvider::class, $telegram);
-        $this->assertInstanceOf(LineProvider::class, $line);
         $this->assertInstanceOf(EmailProvider::class, $email);
     }
 
@@ -81,7 +77,6 @@ class NotifyManagerTest extends TestCase
     {
         $this->assertTrue(Notify::hasProvider('slack'));
         $this->assertTrue(Notify::hasProvider('discord'));
-        $this->assertTrue(Notify::hasProvider('line'));
         $this->assertFalse(Notify::hasProvider('non_existent'));
     }
 
@@ -153,7 +148,6 @@ class NotifyManagerTest extends TestCase
         $this->assertEquals('slack', Notify::provider('slack')->getName());
         $this->assertEquals('discord', Notify::provider('discord')->getName());
         $this->assertEquals('telegram', Notify::provider('telegram')->getName());
-        $this->assertEquals('line', Notify::provider('line')->getName());
         $this->assertEquals('email', Notify::provider('email')->getName());
     }
 }
